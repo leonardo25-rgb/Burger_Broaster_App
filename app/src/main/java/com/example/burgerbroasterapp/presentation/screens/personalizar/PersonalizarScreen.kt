@@ -37,7 +37,6 @@ private val ItemDark = Color(0xFF302F2D)
 private val MutedText = Color(0xFFAAA7A0)
 private val CreamColor = Color(0xFFFFDCA0)
 
-// Pantalla de personalizar: versión HAMBURGUESA (solo visual, sin funcionalidad)
 @Composable
 fun PersonalizarScreen(
     onBack: () -> Unit = {}
@@ -478,9 +477,6 @@ fun PersonalizarScreen(
     }
 }
 
-// --------------------------------------------------
-// COMPONENTE: ETIQUETAS
-// --------------------------------------------------
 
 @Composable
 private fun EtiquetaProducto(
@@ -503,9 +499,6 @@ private fun EtiquetaProducto(
     }
 }
 
-// --------------------------------------------------
-// COMPONENTE: OPCIÓN SELECCIONABLE (casilla o círculo)
-// --------------------------------------------------
 
 @Composable
 private fun OpcionSeleccion(
@@ -590,9 +583,6 @@ private fun OpcionSeleccion(
     }
 }
 
-// --------------------------------------------------
-// COMPONENTE: EXTRAS CON CANTIDAD
-// --------------------------------------------------
 
 @Composable
 private fun OpcionAdicional(
@@ -679,9 +669,6 @@ private fun OpcionAdicional(
     }
 }
 
-// --------------------------------------------------
-// COMPONENTE: BARRA INFERIOR
-// --------------------------------------------------
 
 @Composable
 private fun BarraInferiorPersonalizar() {
@@ -765,7 +752,6 @@ private fun BarraInferiorPersonalizar() {
                     )
                 }
 
-                // Base 16.50 + cheddar 3.00 + tocino 4.00
                 Text(
                     text = "S/ 23.50",
                     color = Color.Black,
