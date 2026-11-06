@@ -2,18 +2,18 @@ package com.example.burgerbroasterapp.presentation.screens.personalizar
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.ShoppingBag
@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -30,15 +31,17 @@ import androidx.compose.ui.unit.sp
 import com.example.burgerbroasterapp.ui.theme.DarkBackground
 import com.example.burgerbroasterapp.ui.theme.PrimaryYellow
 import com.example.burgerbroasterapp.ui.theme.SecondaryRed
-import com.example.burgerbroasterapp.ui.theme.SurfaceDark
 
 private val CardDark = Color(0xFF242321)
 private val ItemDark = Color(0xFF302F2D)
 private val MutedText = Color(0xFFAAA7A0)
 private val CreamColor = Color(0xFFFFDCA0)
 
+// Pantalla de personalizar: versión HAMBURGUESA (solo visual, sin funcionalidad)
 @Composable
-fun PersonalizarScreen() {
+fun PersonalizarScreen(
+    onBack: () -> Unit = {}
+) {
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -64,10 +67,12 @@ fun PersonalizarScreen() {
             ) {
 
                 Icon(
-                    imageVector = Icons.Default.ArrowBack,
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = "Regresar",
                     tint = Color.White,
-                    modifier = Modifier.size(25.dp)
+                    modifier = Modifier
+                        .size(25.dp)
+                        .clickable { onBack() }
                 )
 
                 Spacer(modifier = Modifier.width(12.dp))
@@ -104,7 +109,7 @@ fun PersonalizarScreen() {
                     .padding(horizontal = 10.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(
-                        brush = androidx.compose.ui.graphics.Brush.verticalGradient(
+                        brush = Brush.verticalGradient(
                             colors = listOf(
                                 Color(0xFF51402C),
                                 Color(0xFF211D19),
@@ -116,7 +121,7 @@ fun PersonalizarScreen() {
             ) {
 
                 Text(
-                    text = "🍟 🍗 🍳",
+                    text = "🍔 🧀 🥓",
                     fontSize = 64.sp
                 )
 
@@ -126,8 +131,8 @@ fun PersonalizarScreen() {
                         .padding(10.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    EtiquetaProducto("MÁS PEDIDO", PrimaryYellow, Color.Black)
-                    EtiquetaProducto("EXTRA CROCANTE", SecondaryRed, Color.White)
+                    EtiquetaProducto("CLÁSICA", PrimaryYellow, Color.Black)
+                    EtiquetaProducto("AL CARBÓN", SecondaryRed, Color.White)
                 }
 
                 Row(
@@ -149,12 +154,14 @@ fun PersonalizarScreen() {
                     Spacer(modifier = Modifier.width(4.dp))
 
                     Text(
-                        "12-15 min",
+                        "10-12 min",
                         color = Color.White,
                         fontSize = 10.sp
                     )
                 }
             }
+
+            Spacer(modifier = Modifier.height(12.dp))
 
             // 3. INFORMACIÓN DEL PRODUCTO
             Column(
@@ -174,14 +181,14 @@ fun PersonalizarScreen() {
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
-                            text = "Salchipapa Salvaje",
+                            text = "Hamburguesa Royal Clásica",
                             color = Color.White,
                             fontSize = 19.sp,
                             fontWeight = FontWeight.ExtraBold
                         )
 
                         Text(
-                            text = "Receta Insignia · Porción Generosa",
+                            text = "Receta Insignia · Carne 150g",
                             color = PrimaryYellow,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
@@ -198,7 +205,7 @@ fun PersonalizarScreen() {
                         )
 
                         Text(
-                            text = "S/ 19.00",
+                            text = "S/ 16.50",
                             color = PrimaryYellow,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.ExtraBold
@@ -209,7 +216,7 @@ fun PersonalizarScreen() {
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
-                    text = "Cama colosal de papas nativas fritas en doble cocción, hot dog ahumado tipo frankfurter en rodajas doradas al wok, y jugosos trozos de pollo broaster mega crocante desmenuzado a mano.",
+                    text = "Carne artesanal 150g al carbón, huevo de corral frito, queso fundido, lechuga fresca y tomate con mayonesa casera.",
                     color = Color.LightGray,
                     fontSize = 11.sp,
                     lineHeight = 16.sp
@@ -218,7 +225,100 @@ fun PersonalizarScreen() {
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // 4. SECCIÓN DE SALSAS
+            // 4. PUNTO DE LA CARNE
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(CardDark)
+                    .padding(10.dp)
+            ) {
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "🥩 Punto de la carne",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp,
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    EtiquetaProducto("ELIGE 1", Color(0xFF57401B), CreamColor)
+
+                    Spacer(modifier = Modifier.width(6.dp))
+
+                    Icon(
+                        Icons.Default.ExpandLess,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(19.dp)
+                    )
+                }
+
+                Text(
+                    text = "¿Cómo te gusta tu carne al carbón?",
+                    color = MutedText,
+                    fontSize = 10.sp
+                )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                OpcionSeleccion("🥩", "Término medio", "Jugosa, centro ligeramente rosado", false, redonda = true)
+                OpcionSeleccion("🍖", "Tres cuartos", "Bien dorada con un toque de jugo", true, redonda = true)
+                OpcionSeleccion("🔥", "Bien cocida", "Sin rastro de rosado, bien al carbón", false, redonda = true)
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // 5. INGREDIENTES DE LA HAMBURGUESA
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(CardDark)
+                    .padding(10.dp)
+            ) {
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "🥬 Ingredientes de tu hamburguesa",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    Icon(
+                        Icons.Default.ExpandLess,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(19.dp)
+                    )
+                }
+
+                Text(
+                    text = "Desmarca lo que no quieras en tu bandeja",
+                    color = MutedText,
+                    fontSize = 10.sp
+                )
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                OpcionSeleccion("🥬", "Lechuga fresca", "Hojas crocantes del día", true)
+                OpcionSeleccion("🍅", "Tomate en rodajas", "Tomate maduro fresco", true)
+                OpcionSeleccion("🍳", "Huevo de corral frito", "Yema suave y bordes dorados", true)
+                OpcionSeleccion("🧀", "Queso fundido", "Lámina de queso derretido", true)
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // 6. SALSAS
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -243,7 +343,7 @@ fun PersonalizarScreen() {
 
                     Spacer(modifier = Modifier.width(6.dp))
 
-                    EtiquetaProducto("3 seleccionadas", Color(0xFF57401B), CreamColor)
+                    EtiquetaProducto("2 seleccionadas", Color(0xFF57401B), CreamColor)
 
                     Icon(
                         Icons.Default.ExpandLess,
@@ -254,25 +354,23 @@ fun PersonalizarScreen() {
                 }
 
                 Text(
-                    text = "Salsas artesanales para acompañar",
+                    text = "Salsas artesanales para tu hamburguesa",
                     color = MutedText,
                     fontSize = 10.sp
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                OpcionSalsa("🥄", "Mayonesa casera", "Emulsión tradicional y pimienta negra", true)
-                OpcionSalsa("🍅", "Kétchup clásico", "Tomates maduros agridulces", true)
-                OpcionSalsa("🌶", "Ají pollero tradicional", "Con huacatay y galleta secreta", true, true)
-                OpcionSalsa("♨", "Mostaza clásica", "Sabor intenso tradicional", false)
-                OpcionSalsa("🌿", "Crema de aceituna", "Aceituna botija peruana licuada", false)
-                OpcionSalsa("🌱", "Tártara con finas hierbas", "Cebollita china, perejil y huevo picado", false)
-                OpcionSalsa("🍶", "Salsa Golf", "Clásica mezcla cremosa balanceada", false)
+                OpcionSeleccion("🥄", "Mayonesa casera", "Emulsión tradicional y pimienta negra", true)
+                OpcionSeleccion("🍅", "Kétchup clásico", "Tomates maduros agridulces", true)
+                OpcionSeleccion("🌶", "Ají pollero tradicional", "Con huacatay y galleta secreta", false, picante = true)
+                OpcionSeleccion("♨", "Mostaza clásica", "Sabor intenso tradicional", false)
+                OpcionSeleccion("🍶", "Salsa Golf", "Clásica mezcla cremosa balanceada", false)
             }
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // 5. INGREDIENTES ADICIONALES
+            // 7. EXTRAS
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -302,23 +400,23 @@ fun PersonalizarScreen() {
                 }
 
                 Text(
-                    text = "Eleva el nivel de tu bandeja",
+                    text = "Arma tu hamburguesa a tu gusto",
                     color = MutedText,
                     fontSize = 10.sp
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                OpcionAdicional("🍳", "Huevo frito montado", "+S/ 2.50", "1")
-                OpcionAdicional("🧀", "Queso cheddar fundido", "+S/ 3.00", "0")
+                OpcionAdicional("🥩", "Doble carne 150g", "+S/ 7.00", "0")
+                OpcionAdicional("🧀", "Queso cheddar extra", "+S/ 3.00", "1")
                 OpcionAdicional("🥓", "Tocino extra crocante", "+S/ 4.00", "1")
-                OpcionAdicional("🍌", "Plátano maduro frito", "+S/ 2.50", "1")
-                OpcionAdicional("🍟", "Extra papas fritas", "+S/ 5.00", "0")
+                OpcionAdicional("🍳", "Huevo frito extra", "+S/ 2.50", "0")
+                OpcionAdicional("🧅", "Aros de cebolla", "+S/ 5.00", "0")
             }
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            // 6. INSTRUCCIONES ESPECIALES
+            // 8. INSTRUCCIONES ESPECIALES
             Column(
                 modifier = Modifier.padding(horizontal = 14.dp)
             ) {
@@ -359,7 +457,7 @@ fun PersonalizarScreen() {
                         .padding(12.dp)
                 ) {
                     Text(
-                        text = "Ej. papas bien doradas, todas las salsas servidas aparte en potecitos...",
+                        text = "Ej. sin cebolla, pan bien tostado, salsas aparte en potecitos...",
                         color = MutedText,
                         fontSize = 11.sp,
                         lineHeight = 16.sp
@@ -406,17 +504,20 @@ private fun EtiquetaProducto(
 }
 
 // --------------------------------------------------
-// COMPONENTE: OPCIONES DE SALSAS
+// COMPONENTE: OPCIÓN SELECCIONABLE (casilla o círculo)
 // --------------------------------------------------
 
 @Composable
-private fun OpcionSalsa(
+private fun OpcionSeleccion(
     emoji: String,
     nombre: String,
     descripcion: String,
     seleccionada: Boolean,
-    picante: Boolean = false
+    picante: Boolean = false,
+    redonda: Boolean = false
 ) {
+    val forma = if (redonda) CircleShape else RoundedCornerShape(5.dp)
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -472,25 +573,25 @@ private fun OpcionSalsa(
             )
         }
 
-        // Casilla decorativa, sin funcionalidad
+        // Indicador decorativo, sin funcionalidad
         Box(
             modifier = Modifier
                 .size(18.dp)
-                .clip(RoundedCornerShape(5.dp))
+                .clip(forma)
                 .background(
                     if (seleccionada) CreamColor else Color.Transparent
                 )
                 .border(
                     width = 1.dp,
                     color = if (seleccionada) CreamColor else Color.Gray,
-                    shape = RoundedCornerShape(5.dp)
+                    shape = forma
                 )
         )
     }
 }
 
 // --------------------------------------------------
-// COMPONENTE: INGREDIENTES ADICIONALES
+// COMPONENTE: EXTRAS CON CANTIDAD
 // --------------------------------------------------
 
 @Composable
@@ -664,8 +765,9 @@ private fun BarraInferiorPersonalizar() {
                     )
                 }
 
+                // Base 16.50 + cheddar 3.00 + tocino 4.00
                 Text(
-                    text = "S/ 25.50",
+                    text = "S/ 23.50",
                     color = Color.Black,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.ExtraBold
