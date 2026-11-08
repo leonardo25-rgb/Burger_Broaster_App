@@ -125,6 +125,11 @@ private fun TarjetaCodigo(
     productos: List<String>
 ) {
     var expandido by remember { mutableStateOf(false) }
+    val textoEstado = when (pasoActual) {
+        1 -> "RECIBIDO"
+        2 -> "EN PREPARACIÓN"
+        else -> "¡LISTO!"
+    }
 
     Card(
         modifier = Modifier
