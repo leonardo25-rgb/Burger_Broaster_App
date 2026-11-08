@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.burgerbroasterapp.presentation.screens.estado.EstadoPedidoScreen
 import com.example.burgerbroasterapp.presentation.screens.splash.SplashScreen
 import com.example.burgerbroasterapp.presentation.screens.menu.MenuScreen
 import com.example.burgerbroasterapp.presentation.screens.personalizar.PersonalizarScreen
@@ -50,6 +51,18 @@ fun AppNavigation() {
         // 4. Pantalla Perfil / Pago (Usuario)
         composable(RutasNav.Pago.ruta) {
             ConfirmarPagoScreen()
+        }
+
+        // 5. Pantalla Estado del pedido
+        composable(RutasNav.Estado.ruta) {
+            EstadoPedidoScreen(
+                currentRoute = RutasNav.Estado.ruta,
+                onNavigateToRoute = { ruta ->
+                    navController.navigate(ruta) {
+                        launchSingleTop = true
+                    }
+                }
+            )
         }
     }
 }

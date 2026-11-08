@@ -33,7 +33,8 @@ fun AppBottomBar(
     val items = listOf(
         BottomNavItem.Inicio,
         BottomNavItem.Buscar,
-        BottomNavItem.Perfil
+        BottomNavItem.Perfil,
+        BottomNavItem.Estado
     )
 
     // Contenedor general transparente con márgenes para dar el efecto flotante
