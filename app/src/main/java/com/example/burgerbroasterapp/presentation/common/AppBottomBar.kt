@@ -2,89 +2,88 @@ package com.example.burgerbroasterapp.presentation.common
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.burgerbroasterapp.presentation.navigation.BottomNavItem
-import com.example.burgerbroasterapp.ui.theme.DarkBackground
-import com.example.burgerbroasterapp.ui.theme.PrimaryYellow
-import com.example.burgerbroasterapp.ui.theme.SurfaceDark
+import androidx.compose.ui.unit.sp
+import com.example.burgerbroasterapp.R
 
 @Composable
-fun AppBottomBar(
-    currentRoute: String,
-    onItemSelected: (BottomNavItem) -> Unit
-) {
-    val items = listOf(
-        BottomNavItem.Inicio,
-        BottomNavItem.Buscar,
-        BottomNavItem.Perfil
-    )
-
-    // Contenedor general transparente con márgenes para dar el efecto flotante
-    Box(
+fun AppBottomBar() {
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(DarkBackground)
-            .padding(horizontal = 24.dp, vertical = 12.dp),
-        contentAlignment = Alignment.Center
+            .background(Color(0xFF1A1A1A)) // Fondo gris oscuro/negro
+            .padding(vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        // Cápsula oscura redondeada
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(32.dp)),
-            color = SurfaceDark, // #1E1E1E
-            tonalElevation = 6.dp
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 8.dp, horizontal = 16.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                items.forEach { item ->
-                    val isSelected = currentRoute == item.route
 
-                    // Indicador circular para el ítem seleccionado
-                    Box(
-                        modifier = Modifier
-                            .size(48.dp)
-                            .clip(CircleShape)
-                            .background(if (isSelected) PrimaryYellow else Color.Transparent)
-                            .clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null
-                            ) {
-                                onItemSelected(item)
-                            },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = item.icon,
-                            contentDescription = item.title,
-                            tint = if (isSelected) DarkBackground else Color(0xFFD4C5B9),
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-                }
+        // BOTÓN IZQUIERDO: Hacer Pedido
+        Row(
+            modifier = Modifier
+                .weight(1f)
+                .clickable { /* Navegar a menú */ },
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                painter = painterResource(id = R.drawable.ic_hacer_pedido),
+                contentDescription = "Hacer Pedido",
+                tint = Color(0xFFFACC15), // Amarillo
+                modifier = Modifier.size(28.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = "Hacer\nPedido",
+                color = Color(0xFFFACC15),
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+                lineHeight = 16.sp
+            )
+        }
+
+        // BOTÓN DERECHO: Mis Pedidos / Estado
+        Row(
+            modifier = Modifier
+                .weight(1f)
+                .clickable { /* Navegar a estado de pedidos */ },
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // Box para superponer el puntito rojo sobre la esquina del icono de la boleta
+            Box {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_pedido_estado),
+                    contentDescription = "Mis Pedidos",
+                    tint = Color(0xFFFFECCC), // Color crema claro
+                    modifier = Modifier
+                        .size(28.dp)
+                        .padding(top = 2.dp, end = 2.dp)
+                )
+                // Puntito rojo de notificación
+                Box(
+                    modifier = Modifier
+                        .size(10.dp)
+                        .align(Alignment.TopEnd)
+                        .background(Color(0xFFDC2626), CircleShape)
+                )
             }
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = "Mis Pedidos /\nEstado",
+                color = Color(0xFFFFECCC),
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+                lineHeight = 16.sp
+            )
         }
     }
 }

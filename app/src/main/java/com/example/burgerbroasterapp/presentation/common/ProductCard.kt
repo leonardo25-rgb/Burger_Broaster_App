@@ -46,19 +46,28 @@ fun ProductCard(
                     modifier = Modifier.fillMaxSize()
                 )
 
-                // Badge flotante superior (ej. Contundente, Súper Crocante)
+                // Badge flotante superior dinámico según el texto
                 producto.badgeEtiqueta?.let { badge ->
+                    // Definimos color de fondo y de texto según el contenido de la etiqueta
+                    val (backgroundColor, textColor) = when (badge.lowercase().trim()) {
+                        "súper crocante", "super crocante", "popular" -> Pair(Color(0xFFDC2626), Color.White)
+                        "económica", "economica" -> Pair(Color(0xFF374151), Color.White)
+                        else -> Pair(Color(0xFFFFECCC), Color(0xFF5A3800))
+                    }
+
                     Surface(
-                        color = SecondaryRed,
-                        shape = RoundedCornerShape(bottomEnd = 8.dp, topStart = 16.dp),
-                        modifier = Modifier.align(Alignment.TopStart)
+                        color = backgroundColor,
+                        shape = RoundedCornerShape(20.dp),
+                        modifier = Modifier
+                            .padding(8.dp)
+                            .align(Alignment.TopStart)
                     ) {
                         Text(
                             text = badge,
-                            color = Color.White,
-                            fontSize = 10.sp,
+                            color = textColor,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
                 }
