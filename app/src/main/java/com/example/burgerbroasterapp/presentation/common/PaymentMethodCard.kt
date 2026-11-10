@@ -4,20 +4,20 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.burgerbroasterapp.ui.theme.*
 
 @Composable
 fun PaymentMethodCard(
@@ -25,50 +25,90 @@ fun PaymentMethodCard(
     subtitulo: String,
     icon: ImageVector,
     selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier, // <--- Primer parámetro opcional
+    isRecommended: Boolean = false,
+    onClick: () -> Unit
 ) {
-    val borderColor = if (selected) Color(0xFFFFB703) else Color(0xFF363433)
-    val bgColor = if (selected) Color(0xFFFFB703).copy(alpha = 0.1f) else Color(0xFF1D1B1A)
+    val bgColor = if (selected) SurfaceContainerHighest.copy(alpha = 0.5f) else SurfaceContainer
 
-    Row(
+    Surface(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(bgColor)
-            .border(1.dp, borderColor, RoundedCornerShape(10.dp))
-            .clickable { onClick() }
-            .padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable { onClick() },
+        color = bgColor,
+        shape = RoundedCornerShape(12.dp)
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = if (selected) Color(0xFFFFB703) else Color(0xFFD5C4AC),
-            modifier = Modifier.size(24.dp)
-        )
-        Column(
-            modifier = Modifier.weight(1f)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(
-                text = titulo,
-                color = Color(0xFFE6E1DF),
-                fontWeight = FontWeight.Bold,
-                fontSize = 13.sp
-            )
-            Text(
-                text = subtitulo,
-                color = Color(0xFFD5C4AC),
-                fontSize = 11.sp
-            )
-        }
-        if (selected) {
+            // Radio botón circular con centro oscuro
+            Box(
+                modifier = Modifier
+                    .size(20.dp)
+                    .then(
+                        if (selected) Modifier.border(2.dp, PrimaryContainer, CircleShape)
+                        else Modifier.background(SurfaceContainerHighest, CircleShape)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                if (selected) {
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .clip(CircleShape)
+                            .background(DarkBackground)
+                    )
+                }
+            }
+
+            // Textos principales compactos
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(0.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = titulo,
+                        color = OnSurface,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp
+                    )
+                    if (isRecommended) {
+                        Surface(
+                            color = PrimaryContainer,
+                            shape = RoundedCornerShape(50)
+                        ) {
+                            Text(
+                                text = "Recomendado",
+                                color = DarkBackground,
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+                            )
+                        }
+                    }
+                }
+                Text(
+                    text = subtitulo,
+                    color = OnSurfaceVariant,
+                    fontSize = 11.sp
+                )
+            }
+
+            // Icono derecho
             Icon(
-                imageVector = Icons.Default.CheckCircle,
+                imageVector = icon,
                 contentDescription = null,
-                tint = Color(0xFFFFB703),
-                modifier = Modifier.size(20.dp)
+                tint = if (selected) PrimaryContainer else OutlineColor,
+                modifier = Modifier.size(22.dp)
             )
         }
     }
