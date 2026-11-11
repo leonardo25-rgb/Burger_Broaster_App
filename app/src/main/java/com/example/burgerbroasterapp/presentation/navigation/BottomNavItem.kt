@@ -1,17 +1,11 @@
 package com.example.burgerbroasterapp.presentation.navigation
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.filled.ReceiptLong
+import androidx.compose.material.icons.filled.RestaurantMenu
 import androidx.compose.ui.graphics.vector.ImageVector
 
-sealed class BottomNavItem(
-    val title: String,
-    val icon: ImageVector,
-    val route: String
-) {
-    object Inicio : BottomNavItem("Inicio", Icons.Outlined.Home, RutasNav.Menu.ruta)
-    object Buscar : BottomNavItem("Buscar", Icons.Outlined.Search, RutasNav.Personalizar.ruta)
-    object Perfil : BottomNavItem("Perfil", Icons.Outlined.Person, RutasNav.Pago.ruta)
+sealed class BottomNavItem(val ruta: String, val titulo: String, val icono: ImageVector) {
+    object HacerPedido : BottomNavItem(RutasNav.MENU, "Hacer Pedido", Icons.Default.RestaurantMenu)
+    object EstadoPedido : BottomNavItem(RutasNav.ESTADO, "Mis Pedidos / Estado", Icons.Default.ReceiptLong)
 }

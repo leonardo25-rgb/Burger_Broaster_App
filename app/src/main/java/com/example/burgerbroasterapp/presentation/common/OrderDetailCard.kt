@@ -22,22 +22,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.burgerbroasterapp.domain.model.DetallePedido
 import com.example.burgerbroasterapp.ui.theme.*
 
 @Composable
 fun OrderDetailCard(
-    cantidad: Int,
-    nombre: String,
-    precio: String,
-    descripcion: String,
-    imagenResId: Int,
-    modifier: Modifier = Modifier, // <--- Primer parámetro opcional
-    tagSalsas: String? = null,
-    adicionales: List<Pair<String, String>> = emptyList(),
-    modificacion: String? = null
+    detalle: DetallePedido
 ) {
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp, horizontal = 16.dp), // Mismo comportamiento de márgenes que ProductCard
         color = SurfaceContainer,
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -58,8 +53,8 @@ fun OrderDetailCard(
                         .background(SurfaceContainerHigh)
                 ) {
                     Image(
-                        painter = painterResource(id = imagenResId),
-                        contentDescription = nombre,
+                        painter = painterResource(id = detalle.imagenResId),
+                        contentDescription = detalle.nombre,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
                     )
@@ -70,7 +65,7 @@ fun OrderDetailCard(
                         modifier = Modifier.align(Alignment.BottomEnd)
                     ) {
                         Text(
-                            text = "x$cantidad",
+                            text = "x${detalle.cantidad}",
                             color = PrimaryYellow,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold,
@@ -90,7 +85,7 @@ fun OrderDetailCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = nombre,
+                            text = detalle.nombre,
                             color = OnSurface,
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp,
@@ -99,7 +94,7 @@ fun OrderDetailCard(
                             modifier = Modifier.weight(1f)
                         )
                         Text(
-                            text = precio,
+                            text = detalle.precio,
                             color = PrimaryContainer,
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp,
@@ -110,7 +105,7 @@ fun OrderDetailCard(
                     Spacer(modifier = Modifier.height(2.dp))
 
                     Text(
-                        text = descripcion,
+                        text = detalle.descripcion,
                         color = OnSurfaceVariant,
                         fontSize = 12.sp,
                         lineHeight = 16.sp,
@@ -118,7 +113,7 @@ fun OrderDetailCard(
                         overflow = TextOverflow.Ellipsis
                     )
 
-                    if (!tagSalsas.isNullOrEmpty()) {
+                    if (!detalle.tagSalsas.isNullOrEmpty()) {
                         Spacer(modifier = Modifier.height(6.dp))
                         Surface(
                             color = SurfaceContainerHigh,
@@ -136,7 +131,7 @@ fun OrderDetailCard(
                                     modifier = Modifier.size(12.dp)
                                 )
                                 Text(
-                                    text = tagSalsas,
+                                    text = detalle.tagSalsas,
                                     color = OnSurfaceVariant,
                                     fontSize = 11.sp,
                                     maxLines = 1,
@@ -149,7 +144,7 @@ fun OrderDetailCard(
             }
 
             // Sección de Adicionales
-            if (adicionales.isNotEmpty()) {
+            if (detalle.adicionales.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(10.dp))
                 Column(
                     modifier = Modifier
@@ -166,7 +161,7 @@ fun OrderDetailCard(
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.5.sp
                     )
-                    adicionales.forEach { (nombreAdicional, precioAdicional) ->
+                    detalle.adicionales.forEach { (nombreAdicional, precioAdicional) ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -200,7 +195,7 @@ fun OrderDetailCard(
             }
 
             // Sección de Modificación
-            if (!modificacion.isNullOrEmpty()) {
+            if (!detalle.modificacion.isNullOrEmpty()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(
                     modifier = Modifier
@@ -218,7 +213,7 @@ fun OrderDetailCard(
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
-                        text = modificacion,
+                        text = detalle.modificacion,
                         color = OnSurface,
                         fontSize = 12.sp
                     )

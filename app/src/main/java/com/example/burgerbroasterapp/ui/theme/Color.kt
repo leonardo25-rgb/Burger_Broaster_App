@@ -7,6 +7,9 @@ val PrimaryYellow = Color(0xFFFFB703)      // Botones principales, precios desta
 val PrimaryContainer = Color(0xFFFFBA27)   // Títulos destacados y elementos interactivos
 val SecondaryRed = Color(0xFFB20213)       // Badges, etiquetas de alerta y elementos rojos
 val TertiaryOrange = Color(0xFFFFB47C)     // Destacados secundarios
+val SoftPeach = Color(0xFFFFDF9E)
+val CreamSand = Color(0xFFF3D5A3)
+val VibrantCoral = Color(0xFFF06B56)
 
 // --- Fondos y Superficies (Dark Theme) ---
 val DarkBackground = Color(0xFF141312)     // Fondo general de la aplicación (surface / background)

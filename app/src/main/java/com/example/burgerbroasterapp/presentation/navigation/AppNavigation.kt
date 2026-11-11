@@ -1,55 +1,68 @@
 package com.example.burgerbroasterapp.presentation.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import com.example.burgerbroasterapp.presentation.screens.splash.SplashScreen
+import com.example.burgerbroasterapp.presentation.screens.estado.EstadoPedidoScreen
 import com.example.burgerbroasterapp.presentation.screens.menu.MenuScreen
-import com.example.burgerbroasterapp.presentation.screens.personalizar.PersonalizarScreen
 import com.example.burgerbroasterapp.presentation.screens.pago.ConfirmarPagoScreen
+import com.example.burgerbroasterapp.presentation.screens.perfil.metodospago.MetodosPagoScreen
+import com.example.burgerbroasterapp.presentation.screens.perfil.principal.PerfilScreen
+import com.example.burgerbroasterapp.presentation.screens.personalizar.PersonalizarScreen
+import com.example.burgerbroasterapp.presentation.screens.splash.SplashScreen
 
 @Composable
-fun AppNavigation() {
-    val navController = rememberNavController()
-
+fun AppNavigation(navHostController: NavHostController) {
     NavHost(
-        navController = navController,
-        startDestination = RutasNav.Splash.ruta
+        navController = navHostController,
+        startDestination = RutasNav.SPLASH
     ) {
-        // 1. Pantalla Splash
-        composable(RutasNav.Splash.ruta) {
+        composable(RutasNav.SPLASH) {
             SplashScreen(
                 onNavigateToMenu = {
-                    navController.navigate(RutasNav.Menu.ruta) {
-                        popUpTo(RutasNav.Splash.ruta) { inclusive = true }
+                    navHostController.navigate(RutasNav.MENU) {
+                       popUpTo(RutasNav.SPLASH) { inclusive = true }
                     }
                 }
             )
         }
 
-        // 2. Pantalla Menú (Inicio)
-        composable(RutasNav.Menu.ruta) {
+        composable(RutasNav.MENU) {
             MenuScreen(
                 onNavigateToPersonalizar = {
-                    navController.navigate(RutasNav.Personalizar.ruta)
+                    navHostController.navigate(RutasNav.PERSONALIZAR)
                 },
-                onNavigateToRoute = { ruta ->
-                    navController.navigate(ruta) {
-                        launchSingleTop = true
-                    }
+                onVerBandejaClick = {
+                    navHostController.navigate(RutasNav.CONFIRMAR_PAGO)
                 }
             )
         }
 
-        // 3. Pantalla Personalizar (Lupa)
-        composable(RutasNav.Personalizar.ruta) {
+        composable(RutasNav.ESTADO) {
+            EstadoPedidoScreen()
+        }
+
+        composable(RutasNav.PERSONALIZAR) {
             PersonalizarScreen()
         }
 
-        // 4. Pantalla Perfil / Pago (Usuario)
-        composable(RutasNav.Pago.ruta) {
+        composable(RutasNav.CONFIRMAR_PAGO) {
             ConfirmarPagoScreen()
+        }
+
+        composable(RutasNav.PERFIL) {
+            PerfilScreen(
+                onNavigateToPago = {
+                    // Esto se ejecuta cuando el usuario hace clic en "Métodos de Pago"
+                    navHostController.navigate(RutasNav.METODOS_PAGO)
+                }
+            )
+        }
+
+    // Pantalla Independiente de Métodos de Pago (la que maneja tarjetas, Yape y Plin)
+        composable(route = RutasNav.METODOS_PAGO) {
+            MetodosPagoScreen() // <-- Sin parámetros, ya que el TopBar global maneja el retroceso
         }
     }
 }
