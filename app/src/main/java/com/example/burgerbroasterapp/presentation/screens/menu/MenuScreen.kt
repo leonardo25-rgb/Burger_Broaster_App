@@ -28,9 +28,10 @@ import com.example.burgerbroasterapp.ui.theme.PrimaryYellow
 import com.example.burgerbroasterapp.ui.theme.SecondaryRed
 import com.example.burgerbroasterapp.ui.theme.SurfaceDark
 
+
 @Composable
 fun MenuScreen(
-    onNavigateToPersonalizar: () -> Unit = {},
+    onNavigateToPersonalizar: (String) -> Unit = {},
     onNavigateToRoute: (String) -> Unit = {}
 ) {
     var searchQuery by remember { mutableStateOf("") }
@@ -285,7 +286,7 @@ fun MenuScreen(
                 items(listaProductos) { producto ->
                     ProductCard(
                         producto = producto,
-                        onPersonalizarClick = onNavigateToPersonalizar
+                        onPersonalizarClick = { onNavigateToPersonalizar(producto.id) }
                     )
                 }
             }

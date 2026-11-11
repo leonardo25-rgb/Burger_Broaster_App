@@ -1,9 +1,11 @@
 package com.example.burgerbroasterapp.presentation.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.burgerbroasterapp.presentation.screens.splash.SplashScreen
 import com.example.burgerbroasterapp.presentation.screens.menu.MenuScreen
 import com.example.burgerbroasterapp.presentation.screens.personalizar.PersonalizarScreen
@@ -28,11 +30,11 @@ fun AppNavigation() {
             )
         }
 
-        // 2. Pantalla Menú (Inicio)
+        // 2. Pantalla Menú (Inicio) - AQUÍ CAMBIA: recibe el productoId
         composable(RutasNav.Menu.ruta) {
             MenuScreen(
-                onNavigateToPersonalizar = {
-                    navController.navigate(RutasNav.Personalizar.ruta)
+                onNavigateToPersonalizar = { productoId ->
+                    navController.navigate("personalizar_screen/$productoId")
                 },
                 onNavigateToRoute = { ruta ->
                     navController.navigate(ruta) {
@@ -42,12 +44,22 @@ fun AppNavigation() {
             )
         }
 
-        // 3. Pantalla Personalizar (Lupa)
-        composable(RutasNav.Personalizar.ruta) {
-            PersonalizarScreen()
+        // 3. Pantalla Personalizar -
+        composable(
+            route = "personalizar_screen/{productoId}",
+            arguments = listOf(
+                navArgument("productoId") { type = NavType.StringType }
+            )
+        ) { backStackEntry ->
+            val productoId = backStackEntry.arguments?.getString("productoId") ?: "1"
+            PersonalizarScreen(
+                productoId = productoId,
+                onBack = { navController.popBackStack() },
+                onAgregarAlPedido = { navController.popBackStack() }
+            )
         }
 
-        // 4. Pantalla Perfil / Pago (Usuario)
+        // 4. Pantalla Perfil / Pago
         composable(RutasNav.Pago.ruta) {
             ConfirmarPagoScreen()
         }
