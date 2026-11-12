@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -22,38 +21,33 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.burgerbroasterapp.presentation.common.EtiquetaProducto
+import com.example.burgerbroasterapp.presentation.common.OpcionAdicional
+import com.example.burgerbroasterapp.presentation.common.OpcionSeleccion
+import com.example.burgerbroasterapp.ui.theme.CardDark
+import com.example.burgerbroasterapp.ui.theme.CreamSand
 import com.example.burgerbroasterapp.ui.theme.DarkBackground
+import com.example.burgerbroasterapp.ui.theme.MutedText
 import com.example.burgerbroasterapp.ui.theme.PrimaryYellow
 import com.example.burgerbroasterapp.ui.theme.SecondaryRed
-import com.example.burgerbroasterapp.ui.theme.CreamSand
-
-private val CardDark = Color(0xFF242321)
-private val ItemDark = Color(0xFF302F2D)
-private val MutedText = Color(0xFFAAA7A0)
 
 @Composable
 fun PersonalizarScreen() {
-
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        containerColor = DarkBackground,
-        bottomBar = {
-            BarraInferiorPersonalizar()
-        }
-    ) { innerPadding ->
-
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(DarkBackground)
+    ) {
+        // === CONTENIDO PRINCIPAL CON SCROLL ===
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(top = 12.dp) // Espacio superior sutil para que no pegue con el appbar global
+                .padding(top = 12.dp, bottom = 90.dp) // Espacio inferior para que la barra fija no tape el final
         ) {
-
-            // 1. IMAGEN DEL PRODUCTO (El encabezado superior fue retirado para evitar duplicarse)
+            // 1. IMAGEN DEL PRODUCTO
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -71,7 +65,6 @@ fun PersonalizarScreen() {
                     ),
                 contentAlignment = Alignment.Center
             ) {
-
                 Text(
                     text = "🍔 🧀 🥓",
                     fontSize = 64.sp
@@ -102,9 +95,7 @@ fun PersonalizarScreen() {
                         tint = CreamSand,
                         modifier = Modifier.size(12.dp)
                     )
-
                     Spacer(modifier = Modifier.width(4.dp))
-
                     Text(
                         "10-12 min",
                         color = Color.White,
@@ -124,21 +115,14 @@ fun PersonalizarScreen() {
                     .background(CardDark)
                     .padding(14.dp)
             ) {
-
-                Row(
-                    verticalAlignment = Alignment.Top
-                ) {
-
-                    Column(
-                        modifier = Modifier.weight(1f)
-                    ) {
+                Row(verticalAlignment = Alignment.Top) {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "Hamburguesa Royal Clásica",
                             color = Color.White,
                             fontSize = 19.sp,
                             fontWeight = FontWeight.ExtraBold
                         )
-
                         Text(
                             text = "Receta Insignia · Carne 150g",
                             color = PrimaryYellow,
@@ -147,15 +131,12 @@ fun PersonalizarScreen() {
                         )
                     }
 
-                    Column(
-                        horizontalAlignment = Alignment.End
-                    ) {
+                    Column(horizontalAlignment = Alignment.End) {
                         Text(
                             text = "BASE",
                             color = MutedText,
                             fontSize = 9.sp
                         )
-
                         Text(
                             text = "S/ 16.50",
                             color = PrimaryYellow,
@@ -186,10 +167,7 @@ fun PersonalizarScreen() {
                     .background(CardDark)
                     .padding(10.dp)
             ) {
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = "🥩 Punto de la carne",
                         color = Color.White,
@@ -197,11 +175,8 @@ fun PersonalizarScreen() {
                         fontSize = 15.sp,
                         modifier = Modifier.weight(1f)
                     )
-
                     EtiquetaProducto("ELIGE 1", Color(0xFF57401B), CreamSand)
-
                     Spacer(modifier = Modifier.width(6.dp))
-
                     Icon(
                         Icons.Default.ExpandLess,
                         contentDescription = null,
@@ -234,10 +209,7 @@ fun PersonalizarScreen() {
                     .background(CardDark)
                     .padding(10.dp)
             ) {
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = "🥬 Ingredientes de tu hamburguesa",
                         color = Color.White,
@@ -245,7 +217,6 @@ fun PersonalizarScreen() {
                         fontSize = 14.sp,
                         modifier = Modifier.weight(1f)
                     )
-
                     Icon(
                         Icons.Default.ExpandLess,
                         contentDescription = null,
@@ -279,10 +250,7 @@ fun PersonalizarScreen() {
                     .background(CardDark)
                     .padding(10.dp)
             ) {
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = "♨ Elige tus cremas",
                         color = Color.White,
@@ -290,13 +258,9 @@ fun PersonalizarScreen() {
                         fontSize = 15.sp,
                         modifier = Modifier.weight(1f)
                     )
-
                     EtiquetaProducto("GRATIS", PrimaryYellow, Color.Black)
-
                     Spacer(modifier = Modifier.width(6.dp))
-
                     EtiquetaProducto("2 seleccionadas", Color(0xFF57401B), CreamSand)
-
                     Icon(
                         Icons.Default.ExpandLess,
                         contentDescription = null,
@@ -331,10 +295,7 @@ fun PersonalizarScreen() {
                     .background(CardDark)
                     .padding(10.dp)
             ) {
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = "✣ ¿Deseas agregar algo más?",
                         color = Color.White,
@@ -342,7 +303,6 @@ fun PersonalizarScreen() {
                         fontSize = 14.sp,
                         modifier = Modifier.weight(1f)
                     )
-
                     Icon(
                         Icons.Default.ExpandLess,
                         contentDescription = null,
@@ -369,22 +329,15 @@ fun PersonalizarScreen() {
             Spacer(modifier = Modifier.height(14.dp))
 
             // 7. INSTRUCCIONES ESPECIALES
-            Column(
-                modifier = Modifier.padding(horizontal = 14.dp)
-            ) {
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+            Column(modifier = Modifier.padding(horizontal = 14.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Default.Info,
                         contentDescription = null,
                         tint = PrimaryYellow,
                         modifier = Modifier.size(17.dp)
                     )
-
                     Spacer(modifier = Modifier.width(6.dp))
-
                     Text(
                         text = "Instrucciones especiales",
                         color = Color.White,
@@ -414,7 +367,6 @@ fun PersonalizarScreen() {
                         fontSize = 11.sp,
                         lineHeight = 16.sp
                     )
-
                     Text(
                         text = "Opcional",
                         color = CreamSand,
@@ -424,289 +376,86 @@ fun PersonalizarScreen() {
                     )
                 }
             }
-
-            Spacer(modifier = Modifier.height(16.dp))
-        }
-    }
-}
-
-
-@Composable
-private fun EtiquetaProducto(
-    texto: String,
-    fondo: Color,
-    textoColor: Color
-) {
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(fondo)
-            .padding(horizontal = 8.dp, vertical = 3.dp)
-    ) {
-        Text(
-            text = texto,
-            color = textoColor,
-            fontSize = 8.sp,
-            fontWeight = FontWeight.ExtraBold
-        )
-    }
-}
-
-
-@Composable
-private fun OpcionSeleccion(
-    emoji: String,
-    nombre: String,
-    descripcion: String,
-    seleccionada: Boolean,
-    picante: Boolean = false,
-    redonda: Boolean = false
-) {
-    val forma = if (redonda) CircleShape else RoundedCornerShape(5.dp)
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 6.dp)
-            .clip(RoundedCornerShape(9.dp))
-            .background(ItemDark)
-            .padding(horizontal = 9.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-
-        Box(
-            modifier = Modifier
-                .size(32.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFF1D1C1A)),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = emoji,
-                fontSize = 17.sp
-            )
         }
 
-        Spacer(modifier = Modifier.width(9.dp))
-
-        Column(
-            modifier = Modifier.weight(1f)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = nombre,
-                    color = CreamSand,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-
-                if (picante) {
-                    Spacer(modifier = Modifier.width(5.dp))
-                    EtiquetaProducto("PICANTE", SecondaryRed, Color.White)
-                }
-            }
-
-            Text(
-                text = descripcion,
-                color = MutedText,
-                fontSize = 9.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-
-        Box(
-            modifier = Modifier
-                .size(18.dp)
-                .clip(forma)
-                .background(
-                    if (seleccionada) CreamSand else Color.Transparent
-                )
-                .border(
-                    width = 1.dp,
-                    color = if (seleccionada) CreamSand else Color.Gray,
-                    shape = forma
-                )
-        )
-    }
-}
-
-
-@Composable
-private fun OpcionAdicional(
-    emoji: String,
-    nombre: String,
-    precio: String,
-    cantidad: String
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 7.dp)
-            .clip(RoundedCornerShape(9.dp))
-            .background(ItemDark)
-            .padding(horizontal = 9.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-
-        Box(
-            modifier = Modifier
-                .size(32.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFF1D1C1A)),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = emoji,
-                fontSize = 17.sp
-            )
-        }
-
-        Spacer(modifier = Modifier.width(9.dp))
-
-        Column(
-            modifier = Modifier.weight(1f)
-        ) {
-            Text(
-                text = nombre,
-                color = CreamSand,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            Text(
-                text = precio,
-                color = PrimaryYellow,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold
-            )
-        }
-
-        Row(
-            modifier = Modifier
-                .clip(RoundedCornerShape(7.dp))
-                .background(Color(0xFF1C1B19))
-                .padding(horizontal = 4.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                Icons.Default.Remove,
-                contentDescription = null,
-                tint = MutedText,
-                modifier = Modifier.size(17.dp)
-            )
-
-            Text(
-                text = cantidad,
-                color = Color.White,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(horizontal = 9.dp)
-            )
-
-            Icon(
-                Icons.Default.Add,
-                contentDescription = null,
-                tint = CreamSand,
-                modifier = Modifier.size(17.dp)
-            )
-        }
-    }
-}
-
-
-@Composable
-private fun BarraInferiorPersonalizar() {
-
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = Color(0xFF1B1A18),
-        shadowElevation = 12.dp
-    ) {
-
-        Row(
+        // === BARRA INFERIOR FIJA (Anclada al fondo del Box, igual que en MenuScreen) ===
+        Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .navigationBarsPadding()
-                .padding(horizontal = 12.dp, vertical = 9.dp),
-            verticalAlignment = Alignment.CenterVertically
+                .align(Alignment.BottomCenter),
+            color = Color(0xFF1B1A18),
+            shadowElevation = 12.dp
         ) {
-
             Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(CardDark)
-                    .padding(horizontal = 8.dp, vertical = 9.dp),
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 12.dp, vertical = 9.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
-                    Icons.Default.Remove,
-                    contentDescription = null,
-                    tint = MutedText,
-                    modifier = Modifier.size(17.dp)
-                )
-
-                Text(
-                    text = "1",
-                    color = Color.White,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 10.dp)
-                )
-
-                Icon(
-                    Icons.Default.Add,
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(17.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.width(9.dp))
-
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(48.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(PrimaryYellow)
-                    .padding(horizontal = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-
                 Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(9.dp))
+                        .background(CardDark)
+                        .padding(horizontal = 8.dp, vertical = 9.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        Icons.Default.ShoppingBag,
+                        Icons.Default.Remove,
                         contentDescription = null,
-                        tint = Color.Black,
-                        modifier = Modifier.size(18.dp)
+                        tint = MutedText,
+                        modifier = Modifier.size(17.dp)
                     )
-
-                    Spacer(modifier = Modifier.width(7.dp))
-
                     Text(
-                        text = "Agregar al pedido",
-                        color = Color.Black,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.ExtraBold
+                        text = "1",
+                        color = Color.White,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 10.dp)
+                    )
+                    Icon(
+                        Icons.Default.Add,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(17.dp)
                     )
                 }
 
-                Text(
-                    text = "S/ 23.50",
-                    color = Color.Black,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.ExtraBold
-                )
+                Spacer(modifier = Modifier.width(9.dp))
+
+                Row(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(PrimaryYellow)
+                        .padding(horizontal = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            Icons.Default.ShoppingBag,
+                            contentDescription = null,
+                            tint = Color.Black,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(7.dp))
+                        Text(
+                            text = "Agregar al pedido",
+                            color = Color.Black,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+
+                    Text(
+                        text = "S/ 23.50",
+                        color = Color.Black,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
             }
         }
     }
