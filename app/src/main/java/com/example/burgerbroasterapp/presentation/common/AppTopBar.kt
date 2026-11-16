@@ -33,7 +33,6 @@ import com.example.burgerbroasterapp.ui.theme.*
 fun AppTopBar(navController: NavHostController) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val rutaActual = navBackStackEntry?.destination?.route
-
     val titulo = RutasNav.getTitulo(rutaActual)
 
     // Solo las sub-pantallas profundas muestran la flecha atrás automáticamente
@@ -45,36 +44,57 @@ fun AppTopBar(navController: NavHostController) {
     TopAppBar(
         title = {
             Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
             ) {
+                // Logo izquierdo (solo en pantallas principales para no saturar cuando hay flecha atrás)
                 if (!mostrarBotonBack) {
-                    Box(
+                    Image(
+                        painter = painterResource(id = R.drawable.logo),
+                        contentDescription = "Logo Burger & Broaster",
+                        contentScale = ContentScale.Crop,
                         modifier = Modifier
-                            .size(32.dp)
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(SurfaceContainerHigh),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.logo),
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    }
+                            .size(38.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
                 }
 
-                Text(
-                    text = titulo,
-                    color = OnSurface,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                // Columna con el título y el subtítulo de recojo debajo en Menu
+                Column(
                     modifier = Modifier.weight(1f)
-                )
+                ) {
+                    Text(
+                        text = titulo,
+                        color = OnSurface,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 20.sp,
+                        lineHeight = 22.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+
+                    if (rutaActual == RutasNav.MENU) {
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(7.dp)
+                                    .background(PrimaryYellow, CircleShape)
+                            )
+                            Spacer(modifier = Modifier.width(5.dp))
+                            Text(
+                                text = "Recojo en Local - Mostrador Central (15-20 min)",
+                                color = Color.White.copy(alpha = 0.75f),
+                                fontSize = 10.5.sp,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
+                    }
+                }
             }
         },
         navigationIcon = {
@@ -92,7 +112,7 @@ fun AppTopBar(navController: NavHostController) {
             Box(
                 modifier = Modifier
                     .padding(end = 12.dp)
-                    .size(32.dp)
+                    .size(36.dp)
                     .clip(CircleShape)
                     .background(SoftPeach)
                     .clickable {
@@ -106,7 +126,7 @@ fun AppTopBar(navController: NavHostController) {
                     imageVector = Icons.Default.Person,
                     contentDescription = "Perfil",
                     tint = Color(0xFF301400),
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(18.dp)
                 )
             }
         },

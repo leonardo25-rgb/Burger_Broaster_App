@@ -12,7 +12,7 @@ object RutasNav {
 
     fun getTitulo(ruta: String?): String {
         return when {
-            ruta == MENU -> "Menu"
+            ruta == MENU -> "Menú"
             ruta == ESTADO -> "Mis Pedidos / Estado"
             ruta == PERSONALIZAR -> "Personalizar Producto"
             ruta == CONFIRMAR_PAGO -> "Detalle Del Pedido"

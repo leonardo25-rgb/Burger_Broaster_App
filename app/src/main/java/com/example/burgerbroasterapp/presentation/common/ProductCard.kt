@@ -1,14 +1,12 @@
 package com.example.burgerbroasterapp.presentation.common
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -46,19 +44,28 @@ fun ProductCard(
                     modifier = Modifier.fillMaxSize()
                 )
 
-                // Badge flotante superior (ej. Contundente, Súper Crocante)
+                // Badge flotante superior izquierdo estilo píldora
                 producto.badgeEtiqueta?.let { badge ->
+                    val (badgeBgColor, badgeTextColor) = when (badge.trim()) {
+                        "Contundente", "Top Smash", "La Favorita" -> Color(0xFFF5D59E) to Color(0xFF3B2300)
+                        "Súper Crocante" -> Color(0xFFC8141B) to Color.White
+                        "Económica" -> Color(0xFF282522) to Color(0xFFF2F2F2)
+                        else -> SecondaryRed to Color.White
+                    }
+
                     Surface(
-                        color = SecondaryRed,
-                        shape = RoundedCornerShape(bottomEnd = 8.dp, topStart = 16.dp),
-                        modifier = Modifier.align(Alignment.TopStart)
+                        color = badgeBgColor,
+                        shape = RoundedCornerShape(50),
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .padding(10.dp)
                     ) {
                         Text(
                             text = badge,
-                            color = Color.White,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            color = badgeTextColor,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
                 }
