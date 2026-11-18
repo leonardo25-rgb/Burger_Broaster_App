@@ -17,14 +17,15 @@ fun AppScaffold(
     val navBackStackEntry by navHostController.currentBackStackEntryAsState()
     val rutaActual = navBackStackEntry?.destination?.route
 
-    // Ocultar BottomBar en Splash, Personalizar y Pago
-    val mostrarBottomBar = rutaActual != RutasNav.SPLASH &&
+    // Ocultar BottomBar en Login, Personalizar y Pago
+    val mostrarBottomBar = rutaActual != null &&
+            rutaActual != RutasNav.LOGIN &&
             rutaActual != RutasNav.PERSONALIZAR &&
             rutaActual != RutasNav.CONFIRMAR_PAGO &&
             rutaActual != RutasNav.PERFIL &&
             rutaActual != RutasNav.METODOS_PAGO
 
-    val mostrarTopBar = rutaActual != RutasNav.SPLASH
+    val mostrarTopBar = rutaActual != null && rutaActual != RutasNav.LOGIN
 
     Scaffold(
         containerColor = DarkBackground,

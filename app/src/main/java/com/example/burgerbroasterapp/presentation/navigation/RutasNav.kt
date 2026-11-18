@@ -1,7 +1,7 @@
 package com.example.burgerbroasterapp.presentation.navigation
 
 object RutasNav {
-    const val SPLASH = "splash"
+    const val LOGIN = "login"
     const val MENU = "menu"
     const val ESTADO = "estado"
     const val PERSONALIZAR = "personalizar"

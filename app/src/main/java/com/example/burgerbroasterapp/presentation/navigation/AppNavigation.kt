@@ -5,24 +5,25 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.burgerbroasterapp.presentation.screens.estado.EstadoPedidoScreen
+import com.example.burgerbroasterapp.presentation.screens.login.LoginScreen
 import com.example.burgerbroasterapp.presentation.screens.menu.MenuScreen
 import com.example.burgerbroasterapp.presentation.screens.pago.ConfirmarPagoScreen
 import com.example.burgerbroasterapp.presentation.screens.perfil.metodospago.MetodosPagoScreen
 import com.example.burgerbroasterapp.presentation.screens.perfil.principal.PerfilScreen
 import com.example.burgerbroasterapp.presentation.screens.personalizar.PersonalizarScreen
-import com.example.burgerbroasterapp.presentation.screens.splash.SplashScreen
+import com.example.burgerbroasterapp.presentation.screens.login.LoginScreen
 
 @Composable
 fun AppNavigation(navHostController: NavHostController) {
     NavHost(
         navController = navHostController,
-        startDestination = RutasNav.SPLASH
+        startDestination = RutasNav.LOGIN
     ) {
-        composable(RutasNav.SPLASH) {
-            SplashScreen(
-                onNavigateToMenu = {
+        composable(RutasNav.LOGIN) {
+            LoginScreen(
+                onLoginSuccess = {
                     navHostController.navigate(RutasNav.MENU) {
-                       popUpTo(RutasNav.SPLASH) { inclusive = true }
+                        popUpTo(RutasNav.LOGIN) { inclusive = true }
                     }
                 }
             )
@@ -60,9 +61,10 @@ fun AppNavigation(navHostController: NavHostController) {
             )
         }
 
-    // Pantalla Independiente de Métodos de Pago (la que maneja tarjetas, Yape y Plin)
+        // Pantalla Independiente de Métodos de Pago (la que maneja tarjetas, Yape y Plin)
         composable(route = RutasNav.METODOS_PAGO) {
             MetodosPagoScreen() // <-- Sin parámetros, ya que el TopBar global maneja el retroceso
         }
     }
 }
+
