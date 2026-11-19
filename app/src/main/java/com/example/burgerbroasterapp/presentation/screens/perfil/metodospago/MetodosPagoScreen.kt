@@ -1,6 +1,5 @@
 package com.example.burgerbroasterapp.presentation.screens.perfil.metodospago
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -30,12 +29,12 @@ private val TextoSecundario = Color(0xFFBDBDBD)
 private data class MetodoPagoItem(
     val nombre: String,
     val descripcion: String,
-    @param:DrawableRes val logoResId: Int,
-    val activo: Boolean = false
+    val logoResId: Int
 )
 
 @Composable
 fun MetodosPagoScreen() {
+
     var mostrarDialogo by remember { mutableStateOf(false) }
 
     var metodos by remember {
@@ -47,9 +46,9 @@ fun MetodosPagoScreen() {
     }
 
     val opcionesPago = listOf(
-        Triple("Yape", R.drawable.yape, "Paga usando tu aplicación Yape"),
-        Triple("Plin", R.drawable.plin, "Paga usando tu aplicación Plin"),
-        Triple("Tarjeta", R.drawable.tarjetas, "Paga con tarjeta de crédito o débito")
+        MetodoPagoItem("Yape", "", R.drawable.yape),
+        MetodoPagoItem("Plin", "", R.drawable.plin),
+        MetodoPagoItem("Tarjeta", "Paga con tarjeta de crédito o débito", R.drawable.tarjetas)
     )
 
     Column(
@@ -59,8 +58,9 @@ fun MetodosPagoScreen() {
             .verticalScroll(rememberScrollState())
             .padding(20.dp)
     ) {
+
         Text(
-            text = "Tus Métodos de Pago",
+            text = "Métodos de Pago",
             color = TextoPrincipal,
             fontSize = 19.sp,
             fontWeight = FontWeight.Bold
@@ -69,6 +69,7 @@ fun MetodosPagoScreen() {
         Spacer(modifier = Modifier.height(15.dp))
 
         if (metodos.isEmpty()) {
+
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
@@ -86,7 +87,9 @@ fun MetodosPagoScreen() {
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Medium
                     )
+
                     Spacer(modifier = Modifier.height(8.dp))
+
                     Text(
                         text = "Agrega Yape, Plin o una tarjeta para comenzar.",
                         color = TextoSecundario,
@@ -94,8 +97,11 @@ fun MetodosPagoScreen() {
                     )
                 }
             }
+
         } else {
+
             metodos.forEach { metodo ->
+
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
@@ -107,6 +113,7 @@ fun MetodosPagoScreen() {
                             .padding(15.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+
                         Image(
                             painter = painterResource(id = metodo.logoResId),
                             contentDescription = metodo.nombre,
@@ -116,31 +123,34 @@ fun MetodosPagoScreen() {
 
                         Spacer(modifier = Modifier.width(14.dp))
 
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.Center
+                        ) {
                             Text(
                                 text = metodo.nombre,
                                 color = TextoPrincipal,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold
                             )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = metodo.descripcion,
-                                color = TextoSecundario,
-                                fontSize = 12.sp
-                            )
-                            Spacer(modifier = Modifier.height(5.dp))
-                            Text(
-                                text = if (metodo.activo) "Activo" else "Inactivo",
-                                color = if (metodo.activo) Amarillo else TextoSecundario,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold
-                            )
+
+                            if (metodo.descripcion.isNotEmpty()) {
+                                Spacer(modifier = Modifier.height(4.dp))
+
+                                Text(
+                                    text = metodo.descripcion,
+                                    color = TextoSecundario,
+                                    fontSize = 12.sp
+                                )
+                            }
                         }
 
                         Box {
+
                             IconButton(
-                                onClick = { menusAbiertos = menusAbiertos + metodo.nombre }
+                                onClick = {
+                                    menusAbiertos = menusAbiertos + metodo.nombre
+                                }
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.MoreVert,
@@ -151,21 +161,19 @@ fun MetodosPagoScreen() {
 
                             DropdownMenu(
                                 expanded = metodo.nombre in menusAbiertos,
-                                onDismissRequest = { menusAbiertos = menusAbiertos - metodo.nombre }
+                                onDismissRequest = {
+                                    menusAbiertos = menusAbiertos - metodo.nombre
+                                }
                             ) {
                                 DropdownMenuItem(
-                                    text = { Text(if (metodo.activo) "Desactivar" else "Activar") },
+                                    text = {
+                                        Text("Eliminar")
+                                    },
                                     onClick = {
-                                        metodos = metodos.map {
-                                            it.copy(activo = it.nombre == metodo.nombre && !metodo.activo)
+                                        metodos = metodos.filterNot {
+                                            it.nombre == metodo.nombre
                                         }
-                                        menusAbiertos = menusAbiertos - metodo.nombre
-                                    }
-                                )
-                                DropdownMenuItem(
-                                    text = { Text("Eliminar") },
-                                    onClick = {
-                                        metodos = metodos.filterNot { it.nombre == metodo.nombre }
+
                                         menusAbiertos = menusAbiertos - metodo.nombre
                                     }
                                 )
@@ -173,6 +181,7 @@ fun MetodosPagoScreen() {
                         }
                     }
                 }
+
                 Spacer(modifier = Modifier.height(12.dp))
             }
         }
@@ -180,7 +189,9 @@ fun MetodosPagoScreen() {
         Spacer(modifier = Modifier.height(25.dp))
 
         Button(
-            onClick = { mostrarDialogo = true },
+            onClick = {
+                mostrarDialogo = true
+            },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(55.dp),
@@ -199,9 +210,13 @@ fun MetodosPagoScreen() {
     }
 
     if (mostrarDialogo) {
+
         AlertDialog(
-            onDismissRequest = { mostrarDialogo = false },
+            onDismissRequest = {
+                mostrarDialogo = false
+            },
             containerColor = Superficie,
+
             title = {
                 Text(
                     text = "Selecciona un método",
@@ -209,10 +224,21 @@ fun MetodosPagoScreen() {
                     fontWeight = FontWeight.Bold
                 )
             },
+
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+
                     opcionesPago.forEach { opcion ->
-                        val yaAgregado = metodos.any { it.nombre == opcion.first }
+
+                        var yaAgregado = false
+
+                        metodos.forEach { metodo ->
+                            if (metodo.nombre == opcion.nombre) {
+                                yaAgregado = true
+                            }
+                        }
 
                         Card(
                             modifier = Modifier.fillMaxWidth(),
@@ -220,50 +246,73 @@ fun MetodosPagoScreen() {
                             colors = CardDefaults.cardColors(containerColor = Fondo),
                             onClick = {
                                 if (!yaAgregado) {
-                                    val activarEste = metodos.none { it.activo }
                                     metodos = metodos + MetodoPagoItem(
-                                        nombre = opcion.first,
-                                        descripcion = opcion.third,
-                                        logoResId = opcion.second,
-                                        activo = activarEste
+                                        nombre = opcion.nombre,
+                                        descripcion = opcion.descripcion,
+                                        logoResId = opcion.logoResId
                                     )
                                 }
+
                                 mostrarDialogo = false
                             }
                         ) {
+
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(14.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
+
                                 Image(
-                                    painter = painterResource(id = opcion.second),
-                                    contentDescription = opcion.first,
+                                    painter = painterResource(id = opcion.logoResId),
+                                    contentDescription = opcion.nombre,
                                     modifier = Modifier.size(42.dp),
                                     contentScale = ContentScale.Fit
                                 )
+
                                 Spacer(modifier = Modifier.width(14.dp))
-                                Column(modifier = Modifier.weight(1f)) {
+
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.Center
+                                ) {
                                     Text(
-                                        text = opcion.first,
+                                        text = opcion.nombre,
                                         color = TextoPrincipal,
                                         fontWeight = FontWeight.Bold
                                     )
-                                    Text(
-                                        text = if (yaAgregado) "Ya agregado" else opcion.third,
-                                        color = TextoSecundario,
-                                        fontSize = 12.sp
-                                    )
+
+                                    if (yaAgregado) {
+                                        Text(
+                                            text = "Ya agregado",
+                                            color = TextoSecundario,
+                                            fontSize = 12.sp
+                                        )
+                                    } else if (opcion.descripcion.isNotEmpty()) {
+                                        Text(
+                                            text = opcion.descripcion,
+                                            color = TextoSecundario,
+                                            fontSize = 12.sp
+                                        )
+                                    }
                                 }
                             }
                         }
                     }
                 }
             },
+
             confirmButton = {
-                TextButton(onClick = { mostrarDialogo = false }) {
-                    Text(text = "Cerrar", color = Amarillo)
+                TextButton(
+                    onClick = {
+                        mostrarDialogo = false
+                    }
+                ) {
+                    Text(
+                        text = "Cerrar",
+                        color = Amarillo
+                    )
                 }
             }
         )

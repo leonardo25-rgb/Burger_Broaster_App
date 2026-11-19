@@ -1,5 +1,6 @@
 package com.example.burgerbroasterapp.presentation.common
 
+
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -17,21 +18,16 @@ fun AppScaffold(
     val navBackStackEntry by navHostController.currentBackStackEntryAsState()
     val rutaActual = navBackStackEntry?.destination?.route
 
-    // Ocultar BottomBar en Splash, Personalizar y Pago
-    val mostrarBottomBar = rutaActual != RutasNav.SPLASH &&
-            rutaActual != RutasNav.PERSONALIZAR &&
+    // Ocultar BottomBar en Personalizar y Pago
+    val mostrarBottomBar = rutaActual != RutasNav.PERSONALIZAR &&
             rutaActual != RutasNav.CONFIRMAR_PAGO &&
             rutaActual != RutasNav.PERFIL &&
             rutaActual != RutasNav.METODOS_PAGO
 
-    val mostrarTopBar = rutaActual != RutasNav.SPLASH
-
     Scaffold(
         containerColor = DarkBackground,
         topBar = {
-            if (mostrarTopBar) {
-                AppTopBar(navController = navHostController)
-            }
+            AppTopBar(navController = navHostController)
         },
         bottomBar = {
             if (mostrarBottomBar) {

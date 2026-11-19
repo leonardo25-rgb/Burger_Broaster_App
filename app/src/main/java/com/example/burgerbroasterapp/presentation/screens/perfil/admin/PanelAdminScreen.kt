@@ -1,5 +1,7 @@
 package com.example.burgerbroasterapp.presentation.screens.perfil.admin
 
+
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -39,8 +41,53 @@ fun PanelAdminScreen() {
         Row(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            ResumenAdmin("Pedidos de hoy", "0", Modifier.weight(1f))
-            ResumenAdmin("Ventas de hoy", "S/ 0.00", Modifier.weight(1f))
+            Surface(
+                modifier = Modifier.weight(1f),
+                color = SurfaceDark,
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Column(
+                    modifier = Modifier.padding(15.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        "Pedidos de hoy",
+                        color = Color.LightGray,
+                        fontSize = 12.sp
+                    )
+
+                    Text(
+                        "0",
+                        color = PrimaryYellow,
+                        fontSize = 21.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+
+            Surface(
+                modifier = Modifier.weight(1f),
+                color = SurfaceDark,
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Column(
+                    modifier = Modifier.padding(15.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        "Ventas de hoy",
+                        color = Color.LightGray,
+                        fontSize = 12.sp
+                    )
+
+                    Text(
+                        "S/ 0.00",
+                        color = PrimaryYellow,
+                        fontSize = 21.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
         }
 
         Text(
@@ -49,51 +96,45 @@ fun PanelAdminScreen() {
             fontWeight = FontWeight.Bold
         )
 
-        listOf(
-            "📋  Gestión de Pedidos",
-            "🍔  Gestión de Productos",
-            "📊  Gestión de Ventas"
-        ).forEach { opcion ->
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                color = SurfaceDark,
-                shape = RoundedCornerShape(14.dp),
-                border = androidx.compose.foundation.BorderStroke(
-                    1.dp, Color(0xFF393735)
-                )
-            ) {
-                Text(
-                    text = opcion,
-                    color = Color.White,
-                    fontSize = 16.sp,
-                    modifier = Modifier.padding(20.dp)
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ResumenAdmin(
-    titulo: String,
-    valor: String,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        modifier = modifier,
-        color = SurfaceDark,
-        shape = RoundedCornerShape(14.dp)
-    ) {
-        Column(
-            modifier = Modifier.padding(15.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            color = SurfaceDark,
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, Color(0xFF393735))
         ) {
-            Text(titulo, color = Color.LightGray, fontSize = 12.sp)
             Text(
-                valor,
-                color = PrimaryYellow,
-                fontSize = 21.sp,
-                fontWeight = FontWeight.Bold
+                text = "📋  Gestión de Pedidos",
+                color = Color.White,
+                fontSize = 16.sp,
+                modifier = Modifier.padding(20.dp)
+            )
+        }
+
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            color = SurfaceDark,
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, Color(0xFF393735))
+        ) {
+            Text(
+                text = "🍔  Gestión de Productos",
+                color = Color.White,
+                fontSize = 16.sp,
+                modifier = Modifier.padding(20.dp)
+            )
+        }
+
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            color = SurfaceDark,
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, Color(0xFF393735))
+        ) {
+            Text(
+                text = "📊  Gestión de Ventas",
+                color = Color.White,
+                fontSize = 16.sp,
+                modifier = Modifier.padding(20.dp)
             )
         }
     }
