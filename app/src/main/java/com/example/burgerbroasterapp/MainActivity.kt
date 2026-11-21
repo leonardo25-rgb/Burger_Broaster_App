@@ -12,7 +12,9 @@ import androidx.navigation.compose.rememberNavController
 import com.example.burgerbroasterapp.presentation.common.AppScaffold
 import com.example.burgerbroasterapp.presentation.navigation.AppNavigation
 import com.example.burgerbroasterapp.ui.theme.BurgerBroasterAppTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

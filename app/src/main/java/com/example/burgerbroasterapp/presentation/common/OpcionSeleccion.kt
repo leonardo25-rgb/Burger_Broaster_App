@@ -2,6 +2,7 @@ package com.example.burgerbroasterapp.presentation.common
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,7 +35,8 @@ fun OpcionSeleccion(
     descripcion: String,
     seleccionada: Boolean,
     picante: Boolean = false,
-    redonda: Boolean = false
+    redonda: Boolean = false,
+    onClick: () -> Unit = {}
 ) {
     val forma = if (redonda) CircleShape else RoundedCornerShape(5.dp)
 
@@ -44,10 +46,10 @@ fun OpcionSeleccion(
             .padding(bottom = 6.dp)
             .clip(RoundedCornerShape(9.dp))
             .background(ItemDark)
+            .clickable { onClick() }
             .padding(horizontal = 9.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-
         Box(
             modifier = Modifier
                 .size(32.dp)
@@ -80,19 +82,6 @@ fun OpcionSeleccion(
 
                 if (picante) {
                     Spacer(modifier = Modifier.width(5.dp))
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(SecondaryRed)
-                            .padding(horizontal = 8.dp, vertical = 3.dp)
-                    ) {
-                        Text(
-                            text = "PICANTE",
-                            color = Color.White,
-                            fontSize = 8.sp,
-                            fontWeight = FontWeight.ExtraBold
-                        )
-                    }
                     EtiquetaProducto("PICANTE", SecondaryRed, Color.White)
                 }
             }
@@ -110,9 +99,7 @@ fun OpcionSeleccion(
             modifier = Modifier
                 .size(18.dp)
                 .clip(forma)
-                .background(
-                    if (seleccionada) CreamSand else Color.Transparent
-                )
+                .background(if (seleccionada) CreamSand else Color.Transparent)
                 .border(
                     width = 1.dp,
                     color = if (seleccionada) CreamSand else Color.Gray,

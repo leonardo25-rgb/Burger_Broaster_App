@@ -38,7 +38,11 @@ fun AppNavigation(navHostController: NavHostController) {
                 }
             )
         }
-
+        composable(RutasNav.PERSONALIZAR) {
+            PersonalizarScreen(
+                onNavigateBack = { navHostController.popBackStack() }
+            )
+        }
         composable(RutasNav.ESTADO) {
             EstadoPedidoScreen()
         }

@@ -1,6 +1,7 @@
 package com.example.burgerbroasterapp.presentation.common
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,7 +35,9 @@ fun OpcionAdicional(
     emoji: String,
     nombre: String,
     precio: String,
-    cantidad: String
+    cantidad: String,
+    onDisminuir: () -> Unit = {},
+    onAumentar: () -> Unit = {}
 ) {
     Row(
         modifier = Modifier
@@ -45,7 +48,6 @@ fun OpcionAdicional(
             .padding(horizontal = 9.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-
         Box(
             modifier = Modifier
                 .size(32.dp)
@@ -92,7 +94,9 @@ fun OpcionAdicional(
                 Icons.Default.Remove,
                 contentDescription = null,
                 tint = MutedText,
-                modifier = Modifier.size(17.dp)
+                modifier = Modifier
+                    .size(17.dp)
+                    .clickable { onDisminuir() }
             )
 
             Text(
@@ -107,7 +111,9 @@ fun OpcionAdicional(
                 Icons.Default.Add,
                 contentDescription = null,
                 tint = CreamSand,
-                modifier = Modifier.size(17.dp)
+                modifier = Modifier
+                    .size(17.dp)
+                    .clickable { onAumentar() }
             )
         }
     }
