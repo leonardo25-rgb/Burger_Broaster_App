@@ -30,7 +30,7 @@ import com.example.burgerbroasterapp.ui.theme.SurfaceDark
 
 @Composable
 fun MenuScreen(
-    onNavigateToPersonalizar: () -> Unit = {},
+    onNavigateToPersonalizar: (String) -> Unit = {},
     onVerBandejaClick: () -> Unit = {}
 ) {
     var searchQuery by remember { mutableStateOf("") }
@@ -50,7 +50,7 @@ fun MenuScreen(
         Producto(
             id = "2",
             nombre = "Salchipapa Salvaje Mixta",
-            descripcion = "Papas nativas fritas crujientes, hot dog ahumado en rodajas, chorizo parrillero asado y huevo montado al...",
+            descripcion = "Papas nativas fritas crujientes, hot dog ahumado en rodajas, chorizo parrillero asado y huevo montado al punto.",
             precio = "S/ 19.00",
             tiempoPreparacion = "12-15 min",
             tagDetalle = "• Incluye 3 cremas",
@@ -70,7 +70,7 @@ fun MenuScreen(
         Producto(
             id = "4",
             nombre = "Hamburguesa Doble Smash con Tocino",
-            descripcion = "Doble carne smash caramelizada en plancha de hierro, doble cheddar fundido, tocino crocante y salsa ahumada...",
+            descripcion = "Doble carne smash caramelizada en plancha de hierro, doble cheddar fundido, tocino crocante y salsa ahumada.",
             precio = "S/ 22.00",
             tiempoPreparacion = "10-12 min",
             tagDetalle = "• Smash 2x100g",
@@ -82,12 +82,10 @@ fun MenuScreen(
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
-        // Contenido principal con scroll
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 100.dp) // Espacio para que el botón flotante no tape el último producto
+            contentPadding = PaddingValues(bottom = 100.dp)
         ) {
-            // 1. Header
             item {
                 Row(
                     modifier = Modifier
@@ -120,7 +118,6 @@ fun MenuScreen(
                 }
             }
 
-            // 2. Banner Promocional
             item {
                 Card(
                     modifier = Modifier
@@ -157,7 +154,6 @@ fun MenuScreen(
                 }
             }
 
-            // 3. Barra de búsqueda
             item {
                 OutlinedTextField(
                     value = searchQuery,
@@ -191,15 +187,14 @@ fun MenuScreen(
                 )
             }
 
-            // 4. Categorías deslizables
             item {
-                val categorias = listOf("🍔 Todos", "🍔 Hamburguesas", "🍟 Salchipapas")
+                val categorias = listOf("Todos", "Hamburguesas", "Salchipapas")
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(categorias) { cat ->
-                        val esSeleccionado = cat.contains(categoriaSeleccionada) || (cat.contains("Todos") && categoriaSeleccionada == "Todos")
+                        val esSeleccionado = categoriaSeleccionada == cat
                         FilterChip(
                             selected = esSeleccionado,
                             onClick = { categoriaSeleccionada = cat },
@@ -215,137 +210,15 @@ fun MenuScreen(
                 }
             }
 
-            // 5. Lista de productos
             items(listaProductos) { producto ->
                 ProductCard(
                     producto = producto,
-                    onPersonalizarClick = onNavigateToPersonalizar
+                    onPersonalizarClick = {
+                        onNavigateToPersonalizar(producto.id)
+                    }
                 )
             }
         }
 
-        // Botón flotante "VER BANDEJA" estilo Stitch
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.BottomCenter)
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-                .clickable { onVerBandejaClick() },
-            color = PrimaryYellow,
-            shape = RoundedCornerShape(16.dp),
-            shadowElevation = 8.dp
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Lado izquierdo: Icono de bolsa oscuro con badge de notificación rojo
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Box(
-                        modifier = Modifier.size(44.dp)
-                    ) {
-                        // Cuadrado negro redondeado con icono de bolsa
-                        Box(
-                            modifier = Modifier
-                                .size(40.dp)
-                                .align(Alignment.BottomStart)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(Color.Black),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.ShoppingBag,
-                                contentDescription = null,
-                                tint = PrimaryYellow,
-                                modifier = Modifier.size(22.dp)
-                            )
-                        }
-
-                        // Badge rojo con el número "2" arriba a la derecha del cuadradito
-                        Surface(
-                            modifier = Modifier.align(Alignment.TopEnd),
-                            color = SecondaryRed,
-                            shape = CircleShape
-                        ) {
-                            Text(
-                                text = "2",
-                                color = Color.White,
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
-                            )
-                        }
-                    }
-
-                    // Textos centrales: Título y descripción
-                    Column(
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Text(
-                            text = "VER BANDEJA",
-                            color = Color.Black,
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 13.sp,
-                            letterSpacing = 0.5.sp
-                        )
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = "2 ítems listos para recojo",
-                            color = Color.Black.copy(alpha = 0.75f),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Medium
-                        )
-                    }
-                }
-
-                // Lado derecho: Etiqueta "Total" pequeña, precio y botón circular con flecha
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Column(
-                        horizontalAlignment = Alignment.End,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Text(
-                            text = "Total",
-                            color = Color.Black.copy(alpha = 0.7f),
-                            fontSize = 9.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 0.5.sp
-                        )
-                        Text(
-                            text = "S/ 35.50",
-                            color = Color.Black,
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 15.sp,
-                            lineHeight = 16.sp
-                        )
-                    }
-
-                    // Botón circular negro con flecha amarilla
-                    Box(
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .background(Color.Black),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.ArrowForward,
-                            contentDescription = null,
-                            tint = PrimaryYellow,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                }
-            }
-        }
     }
 }

@@ -1,5 +1,6 @@
 package com.example.burgerbroasterapp.presentation.screens.personalizar
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.burgerbroasterapp.domain.usecase.GetPersonalizacionUseCase
@@ -17,8 +18,11 @@ import javax.inject.Inject
 @HiltViewModel
 class PersonalizarViewModel @Inject constructor(
     private val getPersonalizacionUseCase: GetPersonalizacionUseCase,
-    private val uiEventBus: UiEventBus
+    private val uiEventBus: UiEventBus,
+    savedStateHandle: SavedStateHandle
 ) : ViewModel() {
+
+    private val productoId: String = savedStateHandle.get<String>("productoId") ?: "1"
 
     private val _uiState = MutableStateFlow(PersonalizarUiState())
     val uiState: StateFlow<PersonalizarUiState> = _uiState.asStateFlow()
@@ -26,7 +30,7 @@ class PersonalizarViewModel @Inject constructor(
     val events = uiEventBus.events
 
     init {
-        cargarProducto("1")
+        cargarProducto(productoId)
     }
 
     private fun cargarProducto(productoId: String) {

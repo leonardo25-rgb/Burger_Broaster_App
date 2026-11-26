@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.LocalDining
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -32,7 +33,6 @@ import com.example.burgerbroasterapp.ui.theme.PrimaryYellow
 
 @Composable
 fun OpcionAdicional(
-    emoji: String,
     nombre: String,
     precio: String,
     cantidad: String,
@@ -55,9 +55,11 @@ fun OpcionAdicional(
                 .background(Color(0xFF1D1C1A)),
             contentAlignment = Alignment.Center
         ) {
-            Text(
-                text = emoji,
-                fontSize = 17.sp
+            Icon(
+                imageVector = Icons.Default.LocalDining,
+                contentDescription = null,
+                tint = PrimaryYellow,
+                modifier = Modifier.size(16.dp)
             )
         }
 

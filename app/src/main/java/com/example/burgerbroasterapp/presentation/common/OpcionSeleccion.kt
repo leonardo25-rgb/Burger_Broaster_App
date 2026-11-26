@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,11 +29,11 @@ import androidx.compose.ui.unit.sp
 import com.example.burgerbroasterapp.ui.theme.CreamSand
 import com.example.burgerbroasterapp.ui.theme.ItemDark
 import com.example.burgerbroasterapp.ui.theme.MutedText
+import com.example.burgerbroasterapp.ui.theme.PrimaryYellow
 import com.example.burgerbroasterapp.ui.theme.SecondaryRed
 
 @Composable
 fun OpcionSeleccion(
-    emoji: String,
     nombre: String,
     descripcion: String,
     seleccionada: Boolean,
@@ -57,9 +60,11 @@ fun OpcionSeleccion(
                 .background(Color(0xFF1D1C1A)),
             contentAlignment = Alignment.Center
         ) {
-            Text(
-                text = emoji,
-                fontSize = 17.sp
+            Icon(
+                imageVector = Icons.Default.Restaurant,
+                contentDescription = null,
+                tint = PrimaryYellow,
+                modifier = Modifier.size(16.dp)
             )
         }
 

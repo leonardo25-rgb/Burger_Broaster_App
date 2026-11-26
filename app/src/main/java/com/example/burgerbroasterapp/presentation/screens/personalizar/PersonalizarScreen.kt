@@ -1,5 +1,6 @@
 package com.example.burgerbroasterapp.presentation.screens.personalizar
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -23,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -75,7 +77,6 @@ fun PersonalizarScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(top = 12.dp, bottom = 95.dp)
         ) {
-            // 1. IMAGEN DEL PRODUCTO
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -93,9 +94,10 @@ fun PersonalizarScreen(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = "🍔 🧀 🥓",
-                    fontSize = 64.sp
+                Image(
+                    painter = painterResource(id = producto.imagenResId),
+                    contentDescription = producto.nombre,
+                    modifier = Modifier.size(130.dp)
                 )
 
                 Row(
@@ -104,8 +106,8 @@ fun PersonalizarScreen(
                         .padding(10.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    EtiquetaProducto("CLÁSICA", PrimaryYellow, Color.Black)
-                    EtiquetaProducto("AL CARBÓN", SecondaryRed, Color.White)
+                    EtiquetaProducto(producto.etiquetaUno, PrimaryYellow, Color.Black)
+                    EtiquetaProducto(producto.etiquetaDos, SecondaryRed, Color.White)
                 }
 
                 Row(
@@ -134,7 +136,6 @@ fun PersonalizarScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // 2. INFORMACIÓN DEL PRODUCTO
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -186,7 +187,6 @@ fun PersonalizarScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // 3. PUNTO DE LA CARNE
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -197,7 +197,7 @@ fun PersonalizarScreen(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "🥩 Punto de la carne",
+                        text = producto.tituloSeccionPrincipal,
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
@@ -214,7 +214,7 @@ fun PersonalizarScreen(
                 }
 
                 Text(
-                    text = "¿Cómo te gusta tu carne al carbón?",
+                    text = producto.subtituloSeccionPrincipal,
                     color = MutedText,
                     fontSize = 10.sp
                 )
@@ -223,7 +223,6 @@ fun PersonalizarScreen(
 
                 producto.puntosCarne.forEach { opcion ->
                     OpcionSeleccion(
-                        emoji = opcion.emoji,
                         nombre = opcion.nombre,
                         descripcion = opcion.descripcion,
                         seleccionada = opcion.seleccionado,
@@ -235,7 +234,6 @@ fun PersonalizarScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // 4. INGREDIENTES DE LA HAMBURGUESA
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -246,7 +244,7 @@ fun PersonalizarScreen(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "🥬 Ingredientes de tu hamburguesa",
+                        text = "Ingredientes incluidos",
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
@@ -261,7 +259,7 @@ fun PersonalizarScreen(
                 }
 
                 Text(
-                    text = "Desmarca lo que no quieras en tu bandeja",
+                    text = "Desmarca lo que no quieras en tu pedido",
                     color = MutedText,
                     fontSize = 10.sp
                 )
@@ -270,10 +268,10 @@ fun PersonalizarScreen(
 
                 producto.ingredientes.forEach { ingrediente ->
                     OpcionSeleccion(
-                        emoji = ingrediente.emoji,
                         nombre = ingrediente.nombre,
                         descripcion = ingrediente.descripcion,
                         seleccionada = ingrediente.seleccionado,
+                        picante = ingrediente.picante,
                         onClick = { viewModel.alternarIngrediente(ingrediente.id) }
                     )
                 }
@@ -281,7 +279,6 @@ fun PersonalizarScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // 5. SALSAS
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -292,7 +289,7 @@ fun PersonalizarScreen(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "♨ Elige tus cremas",
+                        text = "Elige tus cremas",
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
@@ -311,7 +308,7 @@ fun PersonalizarScreen(
                 }
 
                 Text(
-                    text = "Salsas artesanales para tu hamburguesa",
+                    text = "Salsas artesanales de la casa",
                     color = MutedText,
                     fontSize = 10.sp
                 )
@@ -320,7 +317,6 @@ fun PersonalizarScreen(
 
                 producto.cremas.forEach { crema ->
                     OpcionSeleccion(
-                        emoji = crema.emoji,
                         nombre = crema.nombre,
                         descripcion = crema.descripcion,
                         seleccionada = crema.seleccionado,
@@ -332,7 +328,6 @@ fun PersonalizarScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // 6. EXTRAS
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -343,7 +338,7 @@ fun PersonalizarScreen(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "✣ ¿Deseas agregar algo más?",
+                        text = "Adicionales",
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
@@ -358,7 +353,7 @@ fun PersonalizarScreen(
                 }
 
                 Text(
-                    text = "Arma tu hamburguesa a tu gusto",
+                    text = "Agrega extras a tu pedido",
                     color = MutedText,
                     fontSize = 10.sp
                 )
@@ -367,7 +362,6 @@ fun PersonalizarScreen(
 
                 producto.extras.forEach { extra ->
                     OpcionAdicional(
-                        emoji = extra.emoji,
                         nombre = extra.nombre,
                         precio = String.format(Locale.US, "+S/ %.2f", extra.precio),
                         cantidad = extra.cantidad.toString(),
@@ -379,7 +373,6 @@ fun PersonalizarScreen(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            // 7. INSTRUCCIONES ESPECIALES
             Column(modifier = Modifier.padding(horizontal = 14.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -438,7 +431,6 @@ fun PersonalizarScreen(
             }
         }
 
-        // === BARRA INFERIOR FIJA ===
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
