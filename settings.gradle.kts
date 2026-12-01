@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Burger Broaster App"
+rootProject.name = "proyecto_final_ejemplo23858"
 include(":app")

@@ -6,15 +6,17 @@ plugins {
 }
 
 android {
-    namespace = "com.example.burgerbroasterapp"
+    namespace = "com.jnarvaez.proyecto_final_ejemplo23858"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
-        applicationId = "com.example.burgerbroasterapp"
+        applicationId = "com.jnarvaez.proyecto_final_ejemplo23858"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
